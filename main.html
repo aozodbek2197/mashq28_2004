@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geolocation</title>
+</head>
+<body>
+    <button onclick="getLocation()">Mening joylashuvimni topish</button>
+    <p id="result"></p>
+
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    document.getElementById('result').innerHTML = 
+                        `Latitude: ${pos.coords.latitude}<br>Longitude: ${pos.coords.longitude}`;
+                }, err => {
+                    alert('Xatolik: ' + err.message);
+                });
+            } else {
+                alert('Brauzer geolocationni qo‘llab-quvvatlamaydi');
+            }
+        }
+    </script>
+</body>
+</html>
